@@ -1,0 +1,290 @@
+﻿@model u23582619_HW03.Models.MaintainVM
+@{
+    ViewBag.Title = "Maintain";
+}
+
+<h2 class="mb-3">Maintain</h2>
+
+<div class="row gx-4 gy-4">
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white"><h3 class="h4 mb-0">Staff</h3></div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th style="width:120px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var s in Model.Staff)
+                            {
+                                var modalIdEdit = $"editStaff-{s.staff_id}";
+                                var modalIdDel = $"delStaff-{s.staff_id}";
+                                <tr>
+                                    <td>@(s.first_name + " " + s.last_name)</td>
+                                    <td class="text-truncate" style="max-width: 210px;">@s.email</td>
+                                    <td class="text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#@modalIdEdit">Edit</button>
+                                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#@modalIdDel">Delete</button>
+                                    </td>
+                                </tr>
+
+                                <div class="modal fade" id="@modalIdEdit" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("Edit", "Staffs", FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Edit Staff (@s.staff_id)</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <input type="hidden" name="staff_id" value="@s.staff_id" />
+
+                                                    <div class="mb-2">@Html.Label("First name") <input class="form-control" name="first_name" value="@s.first_name" required /></div>
+                                                    <div class="mb-2">@Html.Label("Last name")  <input class="form-control" name="last_name" value="@s.last_name" required /></div>
+                                                    <div class="mb-2">@Html.Label("Email")      <input class="form-control" name="email" value="@s.email" /></div>
+                                                    <div class="mb-2">@Html.Label("Phone")      <input class="form-control" name="phone" value="@s.phone" /></div>
+                                                    <div class="mb-2">@Html.Label("Active")     <input class="form-control" name="active" value="@s.active" /></div>
+
+                                                    <div class="mb-2">
+                                                        @Html.Label("Store")
+                                                        @Html.DropDownList(
+                                                           "store_id",
+                                                           new SelectList(Model.Stores ?? Enumerable.Empty<u23582619_HW03.Models.store>(), "store_id", "store_name", s.store_id),
+                                                           new { @class = "form-select" })
+
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        @Html.Label("Manager")
+                                                        @Html.DropDownList("manager_id",
+                                                            new SelectList(Model.Managers, "staff_id", "first_name", s.manager_id),
+                                                            new { @class = "form-select" })
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="submit" class="btn btn-primary">Save</button>
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal fade" id="@modalIdDel" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("Delete", "Staffs", new { id = s.staff_id }, FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Delete Staff</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p>Are you sure you want to delete <strong>@s.first_name @s.last_name</strong>?</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white"><h3 class="h4 mb-0">Customers</h3></div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th style="width:120px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var c in Model.Customers)
+                            {
+                                var modalIdEdit = $"editCust-{c.customer_id}";
+                                var modalIdDel = $"delCust-{c.customer_id}";
+                                <tr>
+                                    <td>@(c.first_name + " " + c.last_name)</td>
+                                    <td class="text-truncate" style="max-width: 210px;">@c.email</td>
+                                    <td class="text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#@modalIdEdit">Edit</button>
+                                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#@modalIdDel">Delete</button>
+                                    </td>
+                                </tr>
+
+                                <div class="modal fade" id="@modalIdEdit" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("Edit", "Customers", FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Edit Customer (@c.customer_id)</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <input type="hidden" name="customer_id" value="@c.customer_id" />
+                                                    <div class="mb-2">@Html.Label("First name") <input class="form-control" name="first_name" value="@c.first_name" required /></div>
+                                                    <div class="mb-2">@Html.Label("Last name")  <input class="form-control" name="last_name" value="@c.last_name" required /></div>
+                                                    <div class="mb-2">@Html.Label("Phone")      <input class="form-control" name="phone" value="@c.phone" /></div>
+                                                    <div class="mb-2">@Html.Label("Email")      <input class="form-control" name="email" value="@c.email" /></div>
+                                                    <div class="mb-2">@Html.Label("Street")     <input class="form-control" name="street" value="@c.street" /></div>
+                                                    <div class="mb-2">@Html.Label("City")       <input class="form-control" name="city" value="@c.city" /></div>
+                                                    <div class="mb-2">@Html.Label("State")      <input class="form-control" name="state" value="@c.state" /></div>
+                                                    <div class="mb-2">@Html.Label("Zip")        <input class="form-control" name="zip_code" value="@c.zip_code" /></div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="submit" class="btn btn-primary">Save</button>
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal fade" id="@modalIdDel" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("Delete", "Customers", new { id = c.customer_id }, FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Delete Customer</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p>Delete <strong>@c.first_name @c.last_name</strong>?</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white"><h3 class="h4 mb-0">Products</h3></div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Brand</th>
+                                <th>Category</th>
+                                <th style="width:120px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var p in Model.Products)
+                            {
+                                var modalIdEdit = $"editProd-{p.product_id}";
+                                var modalIdDel = $"delProd-{p.product_id}";
+                                <tr>
+                                    <td class="text-truncate" style="max-width: 240px;">@p.product_name</td>
+                                    <td>@p.brand?.brand_name</td>
+                                    <td>@p.category?.category_name</td>
+                                    <td class="text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#@modalIdEdit">Edit</button>
+                                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#@modalIdDel">Delete</button>
+                                    </td>
+                                </tr>
+
+                                <div class="modal fade" id="@modalIdEdit" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("Edit", "Products", FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Edit Product (@p.product_id)</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <input type="hidden" name="product_id" value="@p.product_id" />
+                                                    <div class="mb-2">@Html.Label("Name") <input class="form-control" name="product_name" value="@p.product_name" required /></div>
+                                                    <div class="mb-2">
+                                                        @Html.Label("Brand")
+                                                        @Html.DropDownList("brand_id",
+                                                            new SelectList(Model.Brands, "brand_id", "brand_name", p.brand_id),
+                                                            new { @class = "form-select" })
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        @Html.Label("Category")
+                                                        @Html.DropDownList("category_id",
+                                                            new SelectList(Model.Categories, "category_id", "category_name", p.category_id),
+                                                            new { @class = "form-select" })
+                                                    </div>
+                                                    <div class="mb-2">@Html.Label("Model year") <input class="form-control" name="model_year" value="@p.model_year" type="number" /></div>
+                                                    <div class="mb-2">@Html.Label("List price") <input class="form-control" name="list_price" value="@p.list_price" type="number" step="0.01" /></div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="submit" class="btn btn-primary">Save</button>
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal fade" id="@modalIdDel" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("Delete", "Products", new { id = p.product_id }, FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Delete Product</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p>Delete <strong>@p.product_name</strong>?</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

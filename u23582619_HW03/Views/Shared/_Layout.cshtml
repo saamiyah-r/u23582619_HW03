@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+        <div class="container">
+            @Html.ActionLink("BikeStores Admin", "Index", "Home", null, new { @class = "navbar-brand fw-semibold" })
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        @Html.ActionLink("Home", "Index", "Home", null,
+                          new { @class = $"nav-link {(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")}" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Maintain", "Index", "Maintain", null,
+                          new { @class = $"nav-link {(ViewContext.RouteData.Values["controller"]?.ToString() == "Maintain" ? "active" : "")}" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Report", "Index", "Reports", null,
+                          new { @class = $"nav-link {(ViewContext.RouteData.Values["controller"]?.ToString() == "Reports" ? "active" : "")}" })
+                    </li>
+
+                    <!-- explicitly visible per brief -->
+                    <li class="nav-item">
+                        @Html.ActionLink("Staffs", "Index", "Staffs", null,
+                          new { @class = $"nav-link {(ViewContext.RouteData.Values["controller"]?.ToString() == "Staffs" ? "active" : "")}" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Customers", "Index", "Customers", null,
+                          new { @class = $"nav-link {(ViewContext.RouteData.Values["controller"]?.ToString() == "Customers" ? "active" : "")}" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Products", "Index", "Products", null,
+                          new { @class = $"nav-link {(ViewContext.RouteData.Values["controller"]?.ToString() == "Products" ? "active" : "")}" })
+                    </li>
+                </ul>
+
+                <span class="navbar-text small text-white-50">
+                    @DateTime.Now.ToString("dd MMM yyyy")
+                </span>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer class="text-center py-4 text-muted small">
+            &copy; @DateTime.Now.Year — BikeStores Admin Dashboard
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
